@@ -6,13 +6,14 @@
 }:
 let
   sonora = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  # Sonora ships neither fish completions nor man pages (HM's man-page
-  # generator emits an empty sidecar), but the binary's native
-  # `completions fish` runs headless - generate at build time.
-  # clap's fish output never disables default file completion, so every
-  # position offers paths too. Silence files for the whole command,
-  # then re-enable them for the only subcommands that take files or
-  # links.
+  # The binary's native `completions fish` runs headless - generate at
+  # build time. clap's fish output never disables default file
+  # completion, so every position offers paths too. Silence files for
+  # the whole command, then re-enable them for the only subcommands
+  # that take files or links. Upstream 0.51+ also ships stock
+  # completions in the package itself; hiPrio lets ours win the
+  # home-manager-path buildEnv collision without rebuilding the binary
+  # locally (the flake pin exists so the binary hits sonora.cachix.org).
   fishCompletions = pkgs.runCommand "sonora-fish-completions" { } ''
     mkdir -p $out/share/fish/vendor_completions.d
     {
@@ -38,5 +39,5 @@ in
     package = sonora;
   };
 
-  home.packages = [ fishCompletions ];
+  home.packages = [ (lib.hiPrio fishCompletions) ];
 }
