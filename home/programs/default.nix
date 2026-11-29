@@ -70,7 +70,6 @@
     qview
     rustdesk-flutter
     sgt-puzzles
-    ticktick
     trilium-desktop
     zoom-us
     inputs.raiju-level.packages.${pkgs.stdenv.hostPlatform.system}.default
