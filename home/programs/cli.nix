@@ -27,7 +27,13 @@
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
     television.enable = true;
-    vivid.enable = true;
+    vivid = {
+      enable = true;
+      # Bundled palette-relative theme: LS_COLORS emits plain ANSI codes
+      # (di=34), so it follows kitty's active 16-color palette - which
+      # Noctalia drives - without regenerating on theme changes.
+      activeTheme = "ansi";
+    };
     yazi.enable = true;
     yazi.shellWrapperName = "y";
     zoxide.enable = true;

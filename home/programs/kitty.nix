@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.kitty = {
     enable = true;
@@ -31,8 +36,14 @@
     font.name = "Comic Code Ligatures";
     font.size = 11;
 
-    # this is to stop other random fonts from taking over the symbols
+    # Noctalia's built-in kitty template renders the wallpaper palette to
+    # ~/.config/kitty/themes/noctalia.conf and manages this include (added
+    # by its apply hook when missing). Last include wins, so when the
+    # template is disabled or not yet rendered, kanagawabones still applies.
     extraConfig = ''
+      include themes/noctalia.conf
+
+      # this is to stop other random fonts from taking over the symbols
       symbol_map U+E5FA-U+E6B7 Symbols Nerd Font
       symbol_map U+E700-U+E8EF Symbols Nerd Font
       symbol_map U+ED00-U+F2FF Symbols Nerd Font
@@ -49,4 +60,18 @@
       symbol_map U+276C-U+2771,U+2500-U+259F,U+EE00-U+EE0B Symbols Nerd Font
     '';
   };
+
+  # Noctalia's kitty template hook writes through kitty.conf (it appends or
+  # removes the theme include and touches the file). HM links kitty.conf
+  # read-only into the store, which would fail the hook's `touch`, so keep
+  # a user-owned copy in its place (same pattern as sshConfigMode).
+  home.activation.kittyConfWritable = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    cfg="${config.home.homeDirectory}/.config/kitty/kitty.conf"
+    if [[ -L $cfg ]]; then
+      real=$(readlink -f "$cfg")
+      rm -f "$cfg"
+      cp -f "$real" "$cfg"
+      chmod u+w "$cfg"
+    fi
+  '';
 }

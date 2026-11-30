@@ -28,11 +28,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Own nixpkgs pin so packages hit noctalia.cachix.org.
     # The module defaults to pkgs.noctalia; we set package to this flake's
     # output.
