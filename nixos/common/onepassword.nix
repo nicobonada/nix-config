@@ -1,17 +1,11 @@
 {
   config,
-  custom,
   pkgs,
   lib,
   ...
 }:
 let
   cfg = config.programs._1password-gui;
-
-  # Prefer the module's GUI package when it differs from nixpkgs default.
-  onePasswordMcpPatched = custom.onepassword-mcp-patched.override {
-    gui = cfg.package;
-  };
 in
 {
   # Human desktop + CLI (Umbriel/Noctalia): setgid op, BrowserSupport, polkit owners.
@@ -37,12 +31,13 @@ in
   # Match #537630 / official after-install.sh: dedicated group + setgid so the
   # desktop can verify MCP peers via SO_PEERCRED. Without this, logs show:
   #   Rejecting MCP connection: Linux peer effective GID check failed
-  # GID >1000 required (same rule as onepassword / onepassword-cli).
-  # Local stand-in for NixOS/nixpkgs#537630 until it lands (see pkgs/onepassword-mcp/).
+  # GID >1000 required (same rule as onepassword / onepassword-cli). Matches
+  # the GID upstream picked in NixOS/nixpkgs#565408 (still unmerged; was
+  # #537630). Local stand-in until it lands.
   users.groups.onepassword-mcp.gid = 31003;
 
   security.wrappers."1password-mcp" = {
-    source = "${onePasswordMcpPatched}/share/1password/1password-mcp";
+    source = "${cfg.package}/share/1password/1password-mcp";
     owner = "root";
     group = "onepassword-mcp";
     setuid = false;

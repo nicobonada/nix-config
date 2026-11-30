@@ -14,9 +14,4 @@ rec {
 
   # Factory: module supplies baseUrl / hub / passwordFile / …
   trilium-server-bootstrap = call ./trilium-server-bootstrap { };
-
-  # Override gui if programs._1password-gui.package differs from default.
-  onepassword-mcp-patched = call ./onepassword-mcp/patched.nix {
-    gui = pkgs._1password-gui;
-  };
 }
