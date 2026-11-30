@@ -6,14 +6,13 @@
 }:
 let
   sonora = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  # The binary's native `completions fish` runs headless - generate at
+  # Binary's native `completions fish` runs headless - generate at
   # build time. clap's fish output never disables default file
-  # completion, so every position offers paths too. Silence files for
-  # the whole command, then re-enable them for the only subcommands
-  # that take files or links. Upstream 0.51+ also ships stock
-  # completions in the package itself; hiPrio lets ours win the
-  # home-manager-path buildEnv collision without rebuilding the binary
-  # locally (the flake pin exists so the binary hits sonora.cachix.org).
+  # completion, so silence files for the whole command, then re-enable
+  # them for the subcommands that take files/links. Upstream 0.51+
+  # ships stock completions too; hiPrio lets ours win the
+  # home-manager-path buildEnv collision (flake pin exists so the
+  # binary hits sonora.cachix.org).
   fishCompletions = pkgs.runCommand "sonora-fish-completions" { } ''
     mkdir -p $out/share/fish/vendor_completions.d
     {
@@ -26,16 +25,14 @@ let
   '';
 in
 {
-  # Author's module: wraps the package (ALSA plugin dir) and merges
-  # programs.sonora.settings into ~/.config/sonora/settings.json on
-  # switch and launch. Server connections stay in-app; passwords do not
-  # belong in this repo.
+  # Author's module: wraps the package and merges programs.sonora.settings
+  # into ~/.config/sonora/settings.json on switch/launch. Server
+  # connections stay in-app; passwords do not belong in this repo.
   imports = [ inputs.sonora.homeModules.default ];
 
   programs.sonora = {
     enable = true;
-    # Flake pin so the binary hits sonora.cachix.org (same pattern as
-    # noctalia above).
+    # Flake pin so the binary hits sonora.cachix.org (as noctalia above).
     package = sonora;
   };
 
