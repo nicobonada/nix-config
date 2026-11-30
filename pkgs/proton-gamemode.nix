@@ -69,10 +69,6 @@ let
         exit 1
       fi
 
-      # Native Wine-Wayland instead of XWayland. Games that misbehave can
-      # opt out per-game with PROTON_ENABLE_WAYLAND=0 %command%.
-      export PROTON_ENABLE_WAYLAND=1
-
       exec ${gamemode}/bin/gamemoderun "$best/proton" "$@"
     '';
   };
