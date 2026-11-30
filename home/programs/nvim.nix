@@ -262,14 +262,14 @@ in
       };
 
       extraPlugins = {
-        kanagawa-nvim = {
-          package = pkgs.vimPlugins.kanagawa-nvim;
+        tokyonight-nvim = {
+          package = pkgs.vimPlugins.tokyonight-nvim;
         };
       };
 
       luaConfigRC.colorscheme = /* lua */ ''
         local cmd = vim.cmd
-        cmd.colorscheme("kanagawa-wave")
+        cmd.colorscheme("tokyonight-storm")
       '';
 
       luaConfigRC.keymaps = /* lua */ ''
