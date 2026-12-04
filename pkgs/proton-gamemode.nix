@@ -69,6 +69,15 @@ let
         exit 1
       fi
 
+      # Steam runs install and uninstall scripts through this compat tool
+      # too, as iscriptevaluator.exe. They are not gameplay, so run them
+      # without GameMode (and without its polkit governor prompt).
+      for arg in "$@"; do
+        if [[ $arg == *iscriptevaluator.exe ]]; then
+          exec "$best/proton" "$@"
+        fi
+      done
+
       exec ${gamemode}/bin/gamemoderun "$best/proton" "$@"
     '';
   };
