@@ -5,6 +5,29 @@
   lib,
   ...
 }:
+let
+  # Noctalia owns org.freedesktop.ScreenSaver and keeps inhibit cookies in
+  # memory. Restarting it drops wayland-pipewire-idle-inhibit's cookie, and
+  # that service only takes a new one on a playback transition, so idle
+  # actions fire during playback. Wait for the new instance to claim the
+  # name, then restart the inhibitor so it re-takes the cookie.
+  restartIdleInhibit = pkgs.writeShellApplication {
+    name = "noctalia-restart-idle-inhibit";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.systemd
+    ];
+    text = ''
+      for _ in {1..50}; do
+        if busctl --user status org.freedesktop.ScreenSaver >/dev/null 2>&1; then
+          break
+        fi
+        sleep 0.1
+      done
+      systemctl --user try-restart wayland-pipewire-idle-inhibit.service || true
+    '';
+  };
+in
 {
   # Age key is set in nico.nix so CalDAV still decrypts if trilium
   # bootstrap is off.
@@ -84,6 +107,8 @@
   # session waits. Noctalia then registers as a host, and a bar restart
   # leaves the name in place.
   systemd.user.services.noctalia = {
+    # Stopgap until rafaelrc7/wayland-pipewire-idle-inhibit#36 lands.
+    Service.ExecStartPost = [ "${restartIdleInhibit}/bin/noctalia-restart-idle-inhibit" ];
     Unit = {
       After = lib.mkForce [
         "graphical-session-pre.target"
