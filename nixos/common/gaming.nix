@@ -21,6 +21,21 @@ in
     programs.gamemode.enable = true;
     users.extraUsers.nico.extraGroups = [ "gamemode" ];
 
+    # Authorize the generic pkexec fallback for GameMode store helpers.
+    security.polkit.extraConfig = ''
+      polkit.addRule(function(action, subject) {
+        if (action.id != "org.freedesktop.policykit.exec" ||
+            !subject.isInGroup("gamemode")) {
+          return polkit.Result.NOT_HANDLED;
+        }
+        var program = action.lookup("program") || "";
+        var helper = new RegExp("^/nix/store/[a-z0-9]{32}-gamemode-[^/]+/libexec/(cpugovctl|cpucorectl|gpuclockctl|procsysctl)$");
+        if (helper.test(program)) {
+          return polkit.Result.YES;
+        }
+      });
+    '';
+
     programs.gamescope = {
       enable = true;
       capSysNice = false;
