@@ -43,10 +43,14 @@ in
     enable = true;
     systemd.enable = true;
     # Flake pin so the binary hits noctalia.cachix.org (module defaults
-    # to pkgs.noctalia). extraPackages wraps it with ddcutil on Noctalia's
-    # own PATH, for external-monitor brightness under the systemd unit.
+    # to pkgs.noctalia). extraPackages wraps it with those tools on
+    # Noctalia's own PATH: ddcutil for external-monitor brightness under
+    # the systemd unit, matugen for the Wallpaper Deck plugin.
     package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    extraPackages = [ pkgs.ddcutil ];
+    extraPackages = [
+      pkgs.ddcutil
+      pkgs.matugen
+    ];
     settings = {
       # ddcutil support is opt-in; the binary itself reaches Noctalia
       # via extraPackages above.
