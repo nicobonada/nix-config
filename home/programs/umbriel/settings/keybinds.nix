@@ -15,23 +15,25 @@ let
     inherit action;
     cooldown_ms = 150;
   };
+  # Numbers are workspace names since the 0.1 workspace rework; outputs here
+  # stay dynamic, so position needs --index.
   workspaceBinds = builtins.listToAttrs (
     builtins.concatMap (n: [
       {
         name = "Mod+${toString n}";
-        value = "workspace-switch ${toString n}";
+        value = "workspace-switch --index ${toString n}";
       }
       {
         name = "Mod+Shift+${toString n}";
-        value = "window-move-to-workspace ${toString n}";
+        value = "window-move-to-workspace --index ${toString n}";
       }
       {
         name = "Mod+KP_${toString n}";
-        value = "workspace-switch ${toString n}";
+        value = "workspace-switch --index ${toString n}";
       }
       {
         name = "Mod+Shift+KP_${toString n}";
-        value = "window-move-to-workspace ${toString n}";
+        value = "window-move-to-workspace --index ${toString n}";
       }
     ]) (builtins.genList (i: i + 1) 9)
   );
