@@ -1,15 +1,10 @@
 {
   custom,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 {
-  imports = [
-    inputs.nix-index-database.homeModules.nix-index
-  ];
-
   programs = {
     bashmount = {
       enable = true;
@@ -24,8 +19,6 @@
     bat.enable = true;
     btop.enable = true;
     fastfetch.enable = true;
-    nix-index.enable = true;
-    nix-index-database.comma.enable = true;
     television.enable = true;
     vivid = {
       enable = true;
