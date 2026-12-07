@@ -77,6 +77,26 @@
         "type": "github"
       }
     },
+    "cressida": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796498093,
+        "narHash": "sha256-+KCYBUOcOZfyn99ufOKpfVvjXRebYp27HiMepCjn/8c=",
+        "owner": "Ly-sec",
+        "repo": "Cressida",
+        "rev": "f4807f7fa72371d31360de61762473e82819bea3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ly-sec",
+        "repo": "Cressida",
+        "type": "github"
+      }
+    },
     "determinate": {
       "inputs": {
         "determinate-nixd-aarch64-darwin": "determinate-nixd-aarch64-darwin",
@@ -670,6 +690,7 @@
     },
     "root": {
       "inputs": {
+        "cressida": "cressida",
         "determinate": "determinate",
         "disko": "disko",
         "disko-zfs": "disko-zfs",
