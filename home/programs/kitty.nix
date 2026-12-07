@@ -23,10 +23,10 @@
 
       # Umbriel sizes a new column from this when no extent fraction is set.
       # Remembering the last size would replay whatever width the compositor used.
-      # 85 cells: neovim textwidth 78 plus the gutter on a file of up to 9999
-      # lines (numberwidth grows to 5, signcolumn "yes" is 2).
+      # 95 cells: room to spare for wide TUIs (opencode, yazi), not a
+      # fit-to-editor calculation.
       remember_window_size = "no";
-      initial_window_width = "85c";
+      initial_window_width = "95c";
 
       background_opacity = 0.65;
       background_blur = 1;
@@ -60,6 +60,18 @@
       symbol_map U+276C-U+2771,U+2500-U+259F,U+EE00-U+EE0B Symbols Nerd Font
     '';
   };
+
+  # The writable copy from the hook below is what HM meets on the next
+  # switch, and its content no longer matches the store (regenerated store
+  # paths, the noctalia include). HM then refuses to clobber it, so drop a
+  # stale copy first and let linkGeneration relink it.
+  home.activation.kittyConfDropStale = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    cfg="${config.home.homeDirectory}/.config/kitty/kitty.conf"
+    src="${config.home.file."${config.home.homeDirectory}/.config/kitty/kitty.conf".source}"
+    if [[ -f $cfg && ! -L $cfg ]] && ! cmp -s "$cfg" "$src"; then
+      rm -f "$cfg"
+    fi
+  '';
 
   # Noctalia's kitty template hook writes through kitty.conf (it appends or
   # removes the theme include and touches the file). HM links kitty.conf
