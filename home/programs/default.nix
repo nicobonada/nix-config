@@ -61,25 +61,7 @@
     # Package only. programs.discord.enable pins settings.json in the
     # store; Discord replaces that symlink (window bounds) and the next
     # home switch fails. nixpkgs injects SKIP_HOST_UPDATE on launch.
-    #
-    # Until this flake's nixpkgs carries NixOS/nixpkgs#596428: 1.0.171's
-    # new updater cannot find `discord_desktop_core` unless
-    # build_info.json disables it and names the local module root
-    # (NixOS/nixpkgs#587050). Drop the override once the pin is past
-    # commit 7bdf9f8.
-    (discord.override {
-      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ jq ];
-        postInstall = (old.postInstall or "") + ''
-          for app in $out/opt/*/; do
-            jq --arg root "''${app}modules" \
-              '. + { disableUpdater: true, localModulesRoot: $root }' \
-              "$app/resources/build_info.json" > build_info.json
-            install -m444 build_info.json "$app/resources/build_info.json"
-          done
-        '';
-      });
-    })
+    discord
     # Native Wayland Discord client by one of the Noctalia authors (not in
     # nixpkgs). Early development: no video calls, experimental screen
     # share, closes to tray.
