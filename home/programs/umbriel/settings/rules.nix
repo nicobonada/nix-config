@@ -1,5 +1,10 @@
+{ host }:
 let
   monitors = import ../monitors.nix;
+  # The seat's main display, used for games and work browsing. oakhill's
+  # primary is the LG ultrawide; seyruun has no ultrawide, so it is the
+  # VG258.
+  mainOutput = if host == "seyruun" then monitors.asus else monitors.lg;
 in
 {
   # No backdrop or xray key. Layer blur stays off.
@@ -14,7 +19,7 @@ in
       match.app_id = "^(steam_app_[0-9]+|gamescope)$";
       # Opening placement. Proton often has no app-id on the first configure,
       # and Umbriel does not replay opening settings when the id arrives.
-      default_output = monitors.lg;
+      default_output = mainOutput;
     }
 
     {
@@ -26,7 +31,7 @@ in
     {
       match.app_id = "^helium-work$";
       match.at_startup = true;
-      default_output = monitors.lg;
+      default_output = mainOutput;
     }
 
     # No global default_extent_fraction, so a new column takes the client's

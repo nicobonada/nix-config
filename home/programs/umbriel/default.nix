@@ -31,7 +31,7 @@ let
     (import ./settings/general.nix { inherit host lib; })
     (import ./settings/input.nix)
     (import ./settings/layout.nix)
-    (import ./settings/rules.nix)
+    (import ./settings/rules.nix { inherit host; })
     (import ./settings/keybinds.nix)
     (import ./settings/outputs.nix { vrr = host == "oakhill"; })
   ];
