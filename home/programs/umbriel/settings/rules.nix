@@ -20,6 +20,11 @@ in
       # Opening placement. Proton often has no app-id on the first configure,
       # and Umbriel does not replay opening settings when the id arrives.
       default_output = mainOutput;
+      # Proton/Xwayland clients rarely declare an opaque region, so Umbriel
+      # would add a blur node here; that vetoes direct scanout and forces a
+      # full-output blur + composite every frame. No blur keeps an opaque
+      # fullscreen game eligible for scanout.
+      blur = false;
     }
 
     {
@@ -76,6 +81,14 @@ in
         width = 1080;
         height = 920;
       };
+    }
+
+    # Last, so it beats the catch-all above for any app. A fullscreen client
+    # Umbriel does not blur stays one scene entry: direct scanout survives
+    # instead of a full-output composite plus a blur nobody can see.
+    {
+      match.is_fullscreen = true;
+      blur = false;
     }
   ];
 }
