@@ -10,8 +10,8 @@ let
   };
 in
 {
-  # Fonts only. No theme engine: kitty themes itself (kanagawabones) and
-  # GTK/Qt run stock Adwaita/Fusion with the fonts below.
+  # Fonts only. No theme engine: Noctalia themes kitty and GTK/Qt run stock
+  # Adwaita/Fusion with the fonts below.
   fonts.fontconfig = {
     enable = true;
     # CSS generics / browsers (GTK/Qt use these families directly).
