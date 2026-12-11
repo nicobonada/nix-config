@@ -73,6 +73,7 @@
     papirus-icon-theme
     qview
     rustdesk-flutter
+    scrcpy
     sgt-puzzles
     trilium-desktop
     zoom-us
