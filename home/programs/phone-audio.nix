@@ -17,7 +17,7 @@ let
       scrcpy
     ];
     text = ''
-      buffer="''${PHONE_AUDIO_BUFFER:-50}"
+      buffer="''${PHONE_AUDIO_BUFFER:-}"
       source="''${PHONE_AUDIO_SOURCE:-playback}"
       dup="''${PHONE_AUDIO_DUP:-0}"
 
@@ -122,11 +122,21 @@ let
           adb_args=(-s "$serial")
         fi
 
-        echo "phone-audio: streaming $source from ''${serial:-default device}" >&2
+        # Wi-Fi jitter needs a deeper buffer than the USB default of 50 ms.
+        effective_buffer="$buffer"
+        if [ -z "$effective_buffer" ]; then
+          case "$(adb "''${adb_args[@]}" get-serialno 2>/dev/null || :)" in
+            *:*) effective_buffer=150 ;;
+            *) effective_buffer=50 ;;
+          esac
+        fi
+
+        echo "phone-audio: streaming $source from ''${serial:-default device}" \
+          "(buffer ''${effective_buffer}ms)" >&2
         scrcpy "''${adb_args[@]}" \
           --no-video \
           "''${audio_args[@]}" \
-          --audio-buffer="$buffer" || true
+          --audio-buffer="$effective_buffer" || true
         sleep 1
       done
     '';
