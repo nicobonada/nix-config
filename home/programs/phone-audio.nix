@@ -1,6 +1,7 @@
 { pkgs, ... }:
 let
-  # Env knobs: PHONE_SERIAL, PHONE_AUDIO_BUFFER (ms, default 50),
+  # Env knobs: PHONE_SERIAL, PHONE_AUDIO_ADDR (ip[:port] for classic
+  # "adb tcpip 5555"), PHONE_AUDIO_BUFFER (ms, default 50),
   # PHONE_AUDIO_SOURCE (scrcpy --audio-source, default playback),
   # PHONE_AUDIO_DUP (1 = keep the phone audible, playback source only).
   #
@@ -10,19 +11,27 @@ let
     name = "phone-audio";
     runtimeInputs = with pkgs; [
       android-tools
+      avahi
+      coreutils
+      gawk
       scrcpy
     ];
     text = ''
-      serial="''${PHONE_SERIAL:-}"
       buffer="''${PHONE_AUDIO_BUFFER:-50}"
       source="''${PHONE_AUDIO_SOURCE:-playback}"
       dup="''${PHONE_AUDIO_DUP:-0}"
 
-      # Optional -s, so a second attached device cannot steal the stream.
-      adb_args=()
-      if [ -n "$serial" ]; then
-        adb_args+=(-s "$serial")
-      fi
+      # Bare address means the classic "adb tcpip 5555" port.
+      addr="''${PHONE_AUDIO_ADDR:-}"
+      case "$addr" in
+        "" | *:*) ;;
+        *) addr="$addr:5555" ;;
+      esac
+
+      # A pinned target (serial or address) is never replaced by discovery.
+      pinned="''${PHONE_SERIAL:-$addr}"
+      serial="$pinned"
+      announced=0
 
       # Mirrors scrcpy's own list. Checked up front because a bad value
       # would otherwise spin the retry loop forever.
@@ -49,13 +58,71 @@ let
         fi
       fi
 
+      reachable() {
+        if [ -n "$serial" ]; then
+          adb -s "$serial" get-state >/dev/null 2>&1
+        else
+          adb get-state >/dev/null 2>&1
+        fi
+      }
+
+      # Wireless debugging advertises _adb-tls-connect._tcp, and its port
+      # changes on every reboot. adb's own mdns backend is not in this
+      # build ("mdns is not supported"), so ask avahi instead. Returns 1
+      # when nothing is pairing-enabled on the network.
+      connect_discovered() {
+        local target
+        target=$(timeout 3 avahi-browse -prt _adb-tls-connect._tcp 2>/dev/null |
+          awk -F';' '$1 == "=" && $3 == "IPv4" { print $8 ":" $9; exit }')
+        if [ -z "$target" ]; then
+          return 1
+        fi
+        adb disconnect "$target" >/dev/null 2>&1 || true
+        adb connect "$target" >/dev/null 2>&1 || true
+        serial="$target"
+        reachable
+      }
+
+      ensure_device() {
+        reachable && return 0
+
+        # TCP transports die on reboot or Wi-Fi change: re-open them.
+        case "$serial" in
+          *:*)
+            adb disconnect "$serial" >/dev/null 2>&1 || true
+            adb connect "$serial" >/dev/null 2>&1 || true
+            reachable && return 0
+            ;;
+        esac
+
+        if [ -n "$pinned" ]; then
+          return 1
+        fi
+
+        # Forget the stale discovered port so discovery can find the new one.
+        serial=""
+        connect_discovered
+      }
+
       while :; do
-        if ! adb "''${adb_args[@]}" wait-for-device; then
+        if ! ensure_device; then
+          if [ "$announced" != 1 ]; then
+            echo "phone-audio: no device yet - waiting for USB or wireless" \
+              "debugging" >&2
+            announced=1
+          fi
           sleep 2
           continue
         fi
+        announced=0
 
-        echo "phone-audio: streaming $source to the default sink" >&2
+        # Optional -s, so a second attached device cannot steal the stream.
+        adb_args=()
+        if [ -n "$serial" ]; then
+          adb_args=(-s "$serial")
+        fi
+
+        echo "phone-audio: streaming $source from ''${serial:-default device}" >&2
         scrcpy "''${adb_args[@]}" \
           --no-video \
           "''${audio_args[@]}" \
