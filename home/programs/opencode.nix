@@ -22,6 +22,7 @@ in
     binutils # strings, for reading binaries
     imagemagick # classic image pipeline (identify / magick)
     nixfmt
+    playwright-mcp # browser automation MCP server
     (python3.withPackages (ps: [ ps.markdown ])) # agent scripts (trilium-save-note)
     unzip
 
