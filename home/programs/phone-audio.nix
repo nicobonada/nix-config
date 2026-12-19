@@ -58,12 +58,31 @@ let
         fi
       fi
 
+      # Bound every adb call: a stale mDNS advert or dead Wi-Fi target can
+      # block `adb connect` until the kernel TCP timeout, wedging the loop.
       reachable() {
         if [ -n "$serial" ]; then
-          adb -s "$serial" get-state >/dev/null 2>&1
+          timeout 3 adb -s "$serial" get-state >/dev/null 2>&1
         else
-          adb get-state >/dev/null 2>&1
+          timeout 3 adb get-state >/dev/null 2>&1
         fi
+      }
+
+      tcp_reachable() {
+        local host="''${1%:*}" port="''${1##*:}"
+        timeout 2 "$BASH" -c "exec 3<>/dev/tcp/\"\$1\"/\"\$2\"" _ \
+          "$host" "$port" >/dev/null 2>&1
+      }
+
+      connect_target() {
+        local target="$1"
+        if ! tcp_reachable "$target"; then
+          return 1
+        fi
+        timeout 3 adb disconnect "$target" >/dev/null 2>&1 || true
+        timeout 5 adb connect "$target" >/dev/null 2>&1 || true
+        serial="$target"
+        reachable
       }
 
       # Wireless debugging advertises _adb-tls-connect._tcp, and its port
@@ -72,15 +91,12 @@ let
       # when nothing is pairing-enabled on the network.
       connect_discovered() {
         local target
-        target=$(timeout 3 avahi-browse -prt _adb-tls-connect._tcp 2>/dev/null |
+        target=$(timeout 5 avahi-browse -prct _adb-tls-connect._tcp 2>/dev/null |
           awk -F';' '$1 == "=" && $3 == "IPv4" { print $8 ":" $9; exit }')
         if [ -z "$target" ]; then
           return 1
         fi
-        adb disconnect "$target" >/dev/null 2>&1 || true
-        adb connect "$target" >/dev/null 2>&1 || true
-        serial="$target"
-        reachable
+        connect_target "$target"
       }
 
       ensure_device() {
@@ -89,9 +105,7 @@ let
         # TCP transports die on reboot or Wi-Fi change: re-open them.
         case "$serial" in
           *:*)
-            adb disconnect "$serial" >/dev/null 2>&1 || true
-            adb connect "$serial" >/dev/null 2>&1 || true
-            reachable && return 0
+            connect_target "$serial" && return 0
             ;;
         esac
 
