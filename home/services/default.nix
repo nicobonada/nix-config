@@ -3,6 +3,7 @@
   imports = [
     ./idle-inhibit.nix
     ./mpd.nix
+    ./music-sync.nix
     ./pass-secret-service.nix
     ./path-mirror.nix
     ./pipewire.nix

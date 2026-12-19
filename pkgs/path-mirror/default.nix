@@ -5,8 +5,8 @@
   coreutils,
 }:
 # Generic one-way rsync with online check.
-# Music library replication is NFS (seats mount via music-nfs); this CLI
-# is for ad-hoc one-shot copies.
+# Seat music sync lives in home/services/music-sync.nix; this CLI is for
+# ad-hoc one-shot copies.
 writeShellApplication {
   name = "path-mirror";
   runtimeInputs = [
