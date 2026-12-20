@@ -12,7 +12,6 @@
     ./umbriel
     ./luciole.nix
     ./kitty.nix
-    ./herdr.nix
     ./aven.nix
     ./opencode.nix
     ./media.nix
