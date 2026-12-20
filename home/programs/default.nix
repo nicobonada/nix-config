@@ -1,4 +1,5 @@
 {
+  custom,
   inputs,
   pkgs,
   ...
@@ -78,5 +79,7 @@
     trilium-desktop
     zoom-us
     inputs.raiju-level.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # padctl daemon CLI (status/doctor/scan); service in services/padctl.nix.
+    custom.padctl
   ];
 }

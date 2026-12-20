@@ -22,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/determinate-nix-action@v3
+      # zig2nix (padctl input) builds its zon2json helper under
+      # bubblewrap; Ubuntu 24.04 runners block unprivileged user
+      # namespaces via AppArmor ("bwrap: setting up uid map").
+      - name: Allow unprivileged user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Preflight
         run: ./scripts/preflight --eval
   # Fast-forward main to the lock PR head once preflight has passed.

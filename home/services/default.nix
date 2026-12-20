@@ -4,6 +4,7 @@
     ./idle-inhibit.nix
     ./mpd.nix
     ./music-sync.nix
+    ./padctl.nix
     ./pass-secret-service.nix
     ./path-mirror.nix
     ./pipewire.nix

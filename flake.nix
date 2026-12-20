@@ -66,6 +66,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # HID gamepad remapper daemon. Presents the Raiju V3 Pro to games as
+    # a virtual Sony DualSense (touchpad click included); see
+    # home/services/padctl.nix. Package only: no module, service, udev
+    # rules, or device configs in their flake output.
+    padctl = {
+      url = "github:BANANASJIM/padctl";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -100,7 +109,11 @@
         inherit system;
         config.allowUnfree = true;
       };
-      custom = import ./pkgs { inherit pkgs; };
+      custom = import ./pkgs {
+        inherit pkgs;
+        padctlUpstream = inputs.padctl.packages.${system}.default;
+        padctlSrc = inputs.padctl.outPath;
+      };
     in
     {
       nixosConfigurations = {

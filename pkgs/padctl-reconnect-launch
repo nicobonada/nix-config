@@ -1,0 +1,9 @@
+#!/bin/sh
+# padctl-reconnect-launch — detach padctl-reconnect from the udev
+# control group so it survives the handler returning. Port of
+# upstream's generated launcher (prefix self-located via $0).
+dir="$(dirname "$0")"
+if [ -d /run/systemd/system ]; then
+    exec /usr/bin/systemd-run --no-block "$dir/padctl-reconnect"
+fi
+setsid "$dir/padctl-reconnect" </dev/null >/dev/null 2>&1 &

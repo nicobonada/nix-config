@@ -19,7 +19,19 @@ in
     programs.steam.extraCompatPackages = [ custom.proton-gamemode ];
 
     programs.gamemode.enable = true;
-    users.extraUsers.nico.extraGroups = [ "gamemode" ];
+    # "input" lets the padctl user service open hidraw/uinput/uhid nodes
+    # (udev rules below grant GROUP="input"; no SupplementaryGroups on
+    # the user unit — upstream aborts startup with it).
+    users.extraUsers.nico.extraGroups = [
+      "gamemode"
+      "input"
+    ];
+
+    # padctl virtual pads need uinput; UHID is for native HID profiles.
+    boot.kernelModules = [
+      "uinput"
+      "uhid"
+    ];
 
     # Authorize the generic pkexec fallback for GameMode store helpers.
     security.polkit.extraConfig = ''
@@ -54,6 +66,9 @@ in
           KERNEL=="hidraw*", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="1024|1026|1027", MODE="0660", TAG+="uaccess"
         '';
       })
+      # padctl: ships etc/udev/rules.d/60-padctl.rules (uinput/uhid and
+      # the physical event node). See pkgs/padctl.nix.
+      custom.padctl
     ];
     services.udev.extraRules = /* udev */ ''
       # Clickable pad enumerates as an external libinput touchpad.
