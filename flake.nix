@@ -17,6 +17,12 @@
     # amd microcode
     ucodenix.url = "github:e-tho/ucodenix";
 
+    # CachyOS kernel. The release branch is the latest build Hydra has
+    # pushed to the lantian binary cache; do not add nixpkgs.follows —
+    # the pinned overlay in nixos/common/cachyos-kernel.nix needs this
+    # flake's own nixpkgs pin for cache hits.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     # neovim
     nvf = {
       url = "github:NotAShelf/nvf";

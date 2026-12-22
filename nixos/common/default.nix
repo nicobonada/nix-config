@@ -10,6 +10,7 @@
     ./adb.nix
     ./amd-cpu.nix
     ./amd-gpu.nix
+    ./cachyos-kernel.nix
     ./avahi.nix
     ./bluetooth.nix
     ./gaming.nix

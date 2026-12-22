@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   boot = {
     loader = {
@@ -21,6 +21,6 @@
       "amd_pmc.delay_suspend=1"
     ];
     initrd.kernelModules = [ "amdgpu" ];
-    kernelPackages = pkgs.linuxPackages_latest;
+    # kernelPackages: common/cachyos-kernel.nix (CachyOS latest).
   };
 }

@@ -24,6 +24,9 @@
     supportedFilesystems = [ "zfs" ];
     initrd.supportedFilesystems = [ "zfs" ]; # boot from zfs
     zfs.forceImportRoot = false; # recommended setting starting with 26.11
+    # Stock nixpkgs ZFS may not compile against the CachyOS kernel;
+    # use the matching module from the cachyos flake (common module).
+    zfs.package = config.boot.kernelPackages.zfs_cachyos;
   };
 
   networking.hostId = "23c95f57";
