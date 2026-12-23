@@ -56,6 +56,7 @@
         "https://noctalia.cachix.org"
         "https://sonora.cachix.org"
         "https://cache.lab.bonada.ca/lab"
+        "https://cache.lantian.pub/lantian"
       ];
 
       # Sandboxed builds (crawl `nix run`, etc.) can reuse C++ objects.
@@ -65,6 +66,8 @@
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
         "lab:gmMRlAWDdgUZ0ksKcNpW6WfitoaEoXhYKUArA7Bg/Vc="
+        # CachyOS kernels from xddxdd/nix-cachyos-kernel (Hydra/Attic).
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       ];
     };
   };
