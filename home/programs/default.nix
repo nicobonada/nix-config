@@ -62,10 +62,6 @@
     # store; Discord replaces that symlink (window bounds) and the next
     # home switch fails. nixpkgs injects SKIP_HOST_UPDATE on launch.
     discord
-    # Native Wayland Discord client by one of the Noctalia authors (not in
-    # nixpkgs). Early development: no video calls, experimental screen
-    # share, closes to tray.
-    inputs.cressida.packages.${pkgs.stdenv.hostPlatform.system}.default
     # YouTube on the Soundcore. Not the default browser.
     firefox
     kdiff3

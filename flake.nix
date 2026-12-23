@@ -77,14 +77,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Native Wayland Discord client by one of the Noctalia authors. Not in
-    # nixpkgs. Deliberately keeps its own nixpkgs pin: this is a large C++
-    # build with no binary cache, and following ours would rebuild it on
-    # every lock bump.
-    cressida = {
-      url = "github:Ly-sec/Cressida";
-    };
-
     # oakhill disk layout (nixos/oakhill/disks.nix). Description + mounts only —
     # do not run the disko destroy/format CLI against the live pool.
     disko = {
