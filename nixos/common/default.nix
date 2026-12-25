@@ -74,6 +74,8 @@
 
   # Shared by oakhill + seyruun (host-specific bits stay in configuration.nix).
   nixpkgs.config.allowUnfree = true;
+  # Short-lived overlays for lock updates (see ../../overlays/).
+  nixpkgs.overlays = import ../../overlays;
   time.timeZone = "America/Argentina/Mendoza";
   networking.networkmanager = {
     enable = true;
