@@ -97,6 +97,8 @@
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
+        # Short-lived home-pkgs workarounds (see overlays/).
+        overlays = import ./overlays;
       };
       custom = import ./pkgs { inherit pkgs; };
     in
