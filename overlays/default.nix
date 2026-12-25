@@ -6,4 +6,5 @@
 [
   (import ./hid-parser.nix)
   (import ./discogs-client.nix)
+  (import ./gnustep-base.nix)
 ]
