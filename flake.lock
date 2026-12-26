@@ -936,16 +936,17 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1773888879,
-        "narHash": "sha256-AIj8Ib66ej35UNlbvGh0zW2lpGQfsh2aJbnxgBNaWAY=",
-        "owner": "rafaelrc7",
+        "lastModified": 1798247976,
+        "narHash": "sha256-bjhe/uVHJ5a9hS3E1D6d3TaHtNTvJJ41vy36qaRGI50=",
+        "owner": "nicobonada",
         "repo": "wayland-pipewire-idle-inhibit",
-        "rev": "948aa87003f6c94080650804a6974182e5948ca1",
+        "rev": "162e6f043d80844882b43f39892edf167d2eb1ec",
         "type": "github"
       },
       "original": {
-        "owner": "rafaelrc7",
+        "owner": "nicobonada",
         "repo": "wayland-pipewire-idle-inhibit",
+        "rev": "162e6f043d80844882b43f39892edf167d2eb1ec",
         "type": "github"
       }
     },

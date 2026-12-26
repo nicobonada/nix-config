@@ -51,9 +51,11 @@
     sonora.url = "github:sonorahq/sonora/stable";
 
     # Author's home-manager module. nixpkgs has the package;
-    # the module is why this input exists.
+    # the module is why this input exists. Pinned to the fork rev
+    # carrying PR #36 (ScreenSaver re-inhibit) + link-state fix;
+    # bump deliberately once upstream merges.
     wayland-pipewire-idle-inhibit = {
-      url = "github:rafaelrc7/wayland-pipewire-idle-inhibit";
+      url = "github:nicobonada/wayland-pipewire-idle-inhibit/162e6f043d80844882b43f39892edf167d2eb1ec";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
