@@ -5,6 +5,5 @@
 # the NixOS system pkgs (nixos/common/default.nix).
 [
   (import ./hid-parser.nix)
-  (import ./discogs-client.nix)
   (import ./television.nix)
 ]
