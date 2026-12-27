@@ -8,8 +8,10 @@
         devices = [ "nodev" ];
         # font = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
         fontSize = 32;
-        # 512M ESP; linux_latest kernels do not share. Unlimited gens filled /boot.
-        configurationLimit = 8;
+        # 512M ESP; cachyos-latest kernels do not share. Each kept gen
+        # costs a distinct ~63M initrd, so 8 filled /boot and GRUB
+        # (copy before prune) deadlocked mid-switch on 2026-12-27.
+        configurationLimit = 4;
       };
       efi.canTouchEfiVariables = true;
     };
