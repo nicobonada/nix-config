@@ -56,7 +56,7 @@
     android-file-transfer
     anydesk
     bibata-cursors
-    crawlTiles
+    inputs.crawl-flake.packages.${pkgs.stdenv.hostPlatform.system}.crawl-tiles
     dconf-editor
     # Package only. programs.discord.enable pins settings.json in the
     # store; Discord replaces that symlink (window bounds) and the next

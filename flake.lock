@@ -77,6 +77,44 @@
         "type": "github"
       }
     },
+    "crawl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798374835,
+        "narHash": "sha256-CdR1+AieTXNto1YhP+u78B9Xut1H2Gl7DU0Z5tFtF2E=",
+        "owner": "crawl",
+        "repo": "crawl",
+        "rev": "37b90bb9107d4db33424936b3e87e075c93292ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crawl",
+        "ref": "master",
+        "repo": "crawl",
+        "type": "github"
+      }
+    },
+    "crawl-flake": {
+      "inputs": {
+        "crawl": "crawl",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798402378,
+        "narHash": "sha256-4H/uWMUrsJlSw6JW0oArjWkj2Ny6ZXNRhDZofK4ajSQ=",
+        "owner": "nicobonada",
+        "repo": "crawl-flake",
+        "rev": "a5151560809ae70e46ea99d2b2ba4c3aeb784447",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nicobonada",
+        "repo": "crawl-flake",
+        "type": "github"
+      }
+    },
     "determinate": {
       "inputs": {
         "determinate-nixd-aarch64-darwin": "determinate-nixd-aarch64-darwin",
@@ -756,6 +794,7 @@
     },
     "root": {
       "inputs": {
+        "crawl-flake": "crawl-flake",
         "determinate": "determinate",
         "disko": "disko",
         "disko-zfs": "disko-zfs",
