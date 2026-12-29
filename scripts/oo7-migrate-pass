@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# One-way migration of Secret Service items from the pass store
+# (pass-secret-service layout) into oo7 (nixos/common/oo7.nix).
+# Run per seat, after the oo7 switch, before deleting anything:
+#
+#   ./scripts/oo7-migrate-pass export /tmp/opencode/pass-secrets.json
+#   oo7-cli unlock   # in your own terminal; keyring password = login password
+#   ./scripts/oo7-migrate-pass import /tmp/opencode/pass-secrets.json
+#   lssecret         # spot-check labels/attributes
+#
+# Export reads the .gpg files directly, so it works before or after
+# the provider switch. The export file holds secret values (base64):
+# keep it 0600 and shred it after import. Duplicate attribute sets
+# are kept once, default collection first. Import stores (oo7-cli
+# store replaces by attributes), so re-runs are idempotent. The pass
+# store stays on disk untouched; remove it by hand when done.
+set -euo pipefail
+
+STORE="${PASSWORD_STORE_DIR:-$HOME/.local/share/password-store}/secret_service"
+
+export_items() {
+  local out="$1" aliases default coll props label attrs secret_b64 key
+  local -a colls=() seen=()
+  local items="[]"
+
+  aliases="$STORE/.aliases"
+  default="$(jq -r '.default // empty' "$aliases" 2>/dev/null || true)"
+  [[ -n "$default" ]] && colls+=("$default")
+  while IFS= read -r d; do
+    [[ "$d" != "$default" ]] && colls+=("$d")
+  done < <(find "$STORE" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+
+  for coll in "${colls[@]}"; do
+    for props in "$STORE/$coll"/*.properties; do
+      [[ -e "$props" ]] || continue
+      attrs="$(jq -c '.["org.freedesktop.Secret.Item.Attributes"]' "$props")"
+      key="$(jq -cS '.' <<<"$attrs")"
+      # Skip attribute sets already taken (default collection wins).
+      if [[ " ${seen[*]} " == *" $key "* ]]; then
+        continue
+      fi
+      seen+=("$key")
+      label="$(jq -r '.["org.freedesktop.Secret.Item.Label"]' "$props")"
+      secret_b64="$(gpg --quiet --batch --use-agent -d "${props%.properties}.gpg" | base64 -w0)"
+      items="$(jq --arg label "$label" --argjson attrs "$attrs" \
+        --arg secret_b64 "$secret_b64" \
+        '. + [{label: $label, attributes: $attrs, secret_b64: $secret_b64}]' \
+        <<<"$items")"
+      echo "exported: $label"
+    done
+  done
+
+  (umask 077; jq '.' <<<"$items" >"$out")
+  chmod 600 "$out"
+  echo "wrote $(jq length <<<"$items") items to $out (0600)"
+}
+
+# Export decrypts with gpg. The home pass/GPG stack is gone (oo7
+# replaced it), so on a seat that has not switched home yet — or
+# after — fall back to a one-shot gnupg from nixpkgs.
+ensure_gpg() {
+  command -v gpg >/dev/null && return
+  if [[ -n "${OO7_MIGRATE_IN_NIX:-}" ]]; then
+    echo "gpg still missing under nix shell; aborting" >&2
+    exit 1
+  fi
+  exec nix shell --quiet nixpkgs#gnupg -c env OO7_MIGRATE_IN_NIX=1 \
+    bash "$0" export "$1"
+}
+
+import_items() {
+  local file="$1"
+  python3 - "$file" <<'PY'
+import base64, json, os, subprocess, sys
+
+with open(sys.argv[1], "rb") as fh:
+    items = json.load(fh)
+
+# Optional direct-file mode (daemon locked / no prompt available):
+# OO7_KEYRING_FILE + OO7_KEYRING_SECRET (-s value, "-" reads stdin
+# but stdin carries the item secret on store, so use a literal).
+extra = []
+if os.environ.get("OO7_KEYRING_FILE"):
+    extra += ["-k", os.environ["OO7_KEYRING_FILE"]]
+if os.environ.get("OO7_KEYRING_SECRET"):
+    extra += ["-s", os.environ["OO7_KEYRING_SECRET"]]
+
+for item in items:
+    attrs = [f"{k}={v}" for k, v in sorted(item["attributes"].items())]
+    secret = base64.b64decode(item["secret_b64"])
+    proc = subprocess.run(["oo7-cli", "store", *extra, item["label"], *attrs],
+                          input=secret, capture_output=True)
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stderr.decode())
+        sys.exit(proc.returncode)
+    print("imported:", item["label"])
+print(f"done: {len(items)} items")
+PY
+}
+
+case "${1:-}" in
+  export)
+    out="${2:?usage: oo7-migrate-pass export <out.json>}"
+    ensure_gpg "$out"
+    export_items "$out"
+    ;;
+  import) import_items "${2:?usage: oo7-migrate-pass import <in.json>}" ;;
+  *) echo "usage: $0 export <out.json> | import <in.json>" >&2; exit 2 ;;
+esac

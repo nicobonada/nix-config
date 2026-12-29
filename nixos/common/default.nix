@@ -20,6 +20,7 @@
     ./printing.nix
     ./sound.nix
     ./yubi.nix
+    ./oo7.nix
     ./royal-kludge.nix
     ./solaar.nix
     ./ssh.nix
