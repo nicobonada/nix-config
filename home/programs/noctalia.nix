@@ -22,8 +22,15 @@
     # Flake pin so the binary hits noctalia.cachix.org (module defaults
     # to pkgs.noctalia). extraPackages wraps it with ddcutil on Noctalia's
     # own PATH, for external-monitor brightness under the systemd unit.
+    # The python3 there is for the Phone Connect plugin: its bridge.py is
+    # spawned as a bare `python3` and imports gi (PyGObject), which the
+    # profile python3 (from opencode.nix) does not carry. Scoping it via
+    # extraPackages keeps the interactive python3 unchanged.
     package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    extraPackages = [ pkgs.ddcutil ];
+    extraPackages = [
+      pkgs.ddcutil
+      (pkgs.python3.withPackages (ps: [ ps.pygobject3 ]))
+    ];
     settings = {
       # ddcutil support is opt-in; the binary itself reaches Noctalia
       # via extraPackages above.
