@@ -8,6 +8,13 @@
     # Determinate Nix (stay on DetSys; not Lix/CppNix).
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
 
+    # Nix cache route optimizer: local proxy fronting all substituters
+    # except FlakeHub (module + settings in nixos/common/ncro.nix).
+    ncro = {
+      url = "github:manic-systems/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Home manager
     home-manager = {
       url = "github:nix-community/home-manager";

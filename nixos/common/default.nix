@@ -21,6 +21,7 @@
     ./sound.nix
     ./yubi.nix
     ./oo7.nix
+    ./ncro.nix
     ./royal-kludge.nix
     ./solaar.nix
     ./ssh.nix
@@ -28,6 +29,7 @@
     ./uwsm.nix
 
     inputs.determinate.nixosModules.default
+    inputs.ncro.nixosModules.default
   ];
 
   nix = {
@@ -51,14 +53,9 @@
         "@wheel"
       ];
 
-      # Lab Attic is public-pull. Push with `attic push lab <path>`.
-      extra-substituters = [
-        "https://cache.numtide.com"
-        "https://noctalia.cachix.org"
-        "https://sonora.cachix.org"
-        "https://cache.lab.bonada.ca/lab"
-        "https://cache.lantian.pub/lantian"
-      ];
+      # Substituters are fronted by ncro (./ncro.nix sets
+      # `substituters`); these keys stay explicit, one list. Lab Attic is
+      # public-pull. Push with `attic push lab <path>`.
 
       # Sandboxed builds (crawl `nix run`, etc.) can reuse C++ objects.
       extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
