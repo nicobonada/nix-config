@@ -15,7 +15,6 @@
     ./bluetooth.nix
     ./gaming.nix
     ./greeter.nix
-    ./lab-ca.nix
     ./onepassword.nix
     ./printing.nix
     ./sound.nix
