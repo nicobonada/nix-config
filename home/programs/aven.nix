@@ -24,6 +24,12 @@ in
       enabled: true
       interval_seconds: 30
 
+    reminders:
+      enabled: true
+      digest_time: "09:00"
+      due_digest: true
+      available: true
+
     project:
       overrides:
         - project: nix-config
