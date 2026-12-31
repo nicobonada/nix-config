@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ ... }:
 {
   imports = [
     ./idle-inhibit.nix
+    ./kdeconnect.nix
     ./mpd.nix
     ./music-sync.nix
     ./path-mirror.nix
@@ -11,12 +12,4 @@
     ./status-notifier-watcher.nix
     ./trilium-server.nix
   ];
-
-  services = {
-    kdeconnect.enable = true;
-  };
-
-  # Phone Connect lists devices with `gdbus`. kdeconnect ships the daemon
-  # and CLI only; without glib on PATH the widget stays on "No devices".
-  home.packages = [ pkgs.glib ];
 }
