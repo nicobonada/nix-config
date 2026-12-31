@@ -9,7 +9,6 @@
     ./secret-tools.nix
     ./pipewire.nix
     ./session-tray.nix
-    ./status-notifier-watcher.nix
     ./trilium-server.nix
   ];
 }

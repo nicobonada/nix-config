@@ -84,15 +84,17 @@
   };
 
   # Calendar password_file is the sops-nix decrypt path.
-  # home-manager's unit is Type=simple and After=graphical-session.target.
-  # The tray name belongs to status-notifier-watcher.service, which is
-  # Type=dbus, so it is active only once the name is owned. This unit is
-  # Before=graphical-session.target and After= that service, so the
-  # session waits. Noctalia then registers as a host, and a bar restart
-  # leaves the name in place.
+  # Home-manager's unit is After=graphical-session.target. This unit
+  # is Before=graphical-session.target and After=
+  # graphical-session-pre.target (Umbriel, the compositor) plus
+  # sops-nix.service, so the session waits for Noctalia. Noctalia
+  # then owns org.kde.StatusNotifierWatcher itself, and session tray
+  # apps (services/session-tray.nix, ordered After=noctalia.service)
+  # register against it.
   systemd.user.services.noctalia = {
-    # Our Before=graphical-session.target ordering (for the tray
-    # watcher) starts Noctalia concurrently with Umbriel, before
+    # Our Before=graphical-session.target ordering (so session apps
+    # wait for the tray name) starts Noctalia concurrently with
+    # Umbriel, before
     # Umbriel imports WAYLAND_DISPLAY into the user manager, so
     # plugin subprocesses inherit an env without it and e.g. Phone
     # Connect's `xdg-open` cannot launch Luciole on Wayland.
@@ -103,13 +105,9 @@
       After = lib.mkForce [
         "graphical-session-pre.target"
         "sops-nix.service"
-        "status-notifier-watcher.service"
       ];
       Before = [ "graphical-session.target" ];
-      Wants = [
-        "sops-nix.service"
-        "status-notifier-watcher.service"
-      ];
+      Wants = [ "sops-nix.service" ];
     };
   };
 }
