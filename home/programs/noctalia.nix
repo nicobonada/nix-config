@@ -91,6 +91,14 @@
   # session waits. Noctalia then registers as a host, and a bar restart
   # leaves the name in place.
   systemd.user.services.noctalia = {
+    # Our Before=graphical-session.target ordering (for the tray
+    # watcher) starts Noctalia concurrently with Umbriel, before
+    # Umbriel imports WAYLAND_DISPLAY into the user manager, so
+    # plugin subprocesses inherit an env without it and e.g. Phone
+    # Connect's `xdg-open` cannot launch Luciole on Wayland.
+    # Umbriel's socket is wayland-0 on both seats (the same value it
+    # imports during session start); update if that changes.
+    Service.Environment = [ "WAYLAND_DISPLAY=wayland-0" ];
     Unit = {
       After = lib.mkForce [
         "graphical-session-pre.target"
