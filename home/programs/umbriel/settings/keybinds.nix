@@ -73,10 +73,14 @@ in
       repeat = false;
     };
 
-    # Bare Mod. Mod+D is unused. Mod+Grave (notes) from the Noctalia days
-    # has no Pollen equivalent; the switcher is an Umbriel action below.
+    # Bare Mod. Mod+D is unused.
     "Mod" = "spawn pollen-msg panel-toggle launcher";
     "Mod+N" = "spawn pollen-msg panel-toggle control-center";
+    # Notes panel from the pollen/notes plugin (panel id in its plugin.toml).
+    "Mod+Grave" = {
+      action = "spawn pollen-msg panel-toggle pollen/notes:panel";
+      repeat = false;
+    };
     "Mod+Comma" = "spawn pollen-msg settings-toggle";
     "Mod+X" = "spawn pollen-msg panel-toggle session";
     "Mod+Semicolon" = "spawn pollen-msg panel-toggle launcher //";
