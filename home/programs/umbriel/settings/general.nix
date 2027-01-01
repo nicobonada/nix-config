@@ -1,10 +1,5 @@
 { host, lib, ... }:
 {
-  # Noctalia writes ~/.config/umbriel/noctalia.toml. config.toml is a
-  # store symlink, so the template cannot append this include itself.
-  # ~ because include paths are relative to the including file.
-  include.optional.files = [ "~/.config/umbriel/noctalia.toml" ];
-
   general = {
     # No bind overlay at login.
     show_cheatsheet = false;
@@ -17,7 +12,7 @@
     autostart = [
       # Idle inhibit is a user service (home/services/idle-inhibit.nix).
       # 1Password and Steam are user services (home/services/session-tray.nix)
-      # so their tray icons register after Noctalia.
+      # so their tray icons register after Pollen desktop.
       # solaar: nixos/common/solaar.nix (graphical-session; both seats)
       "kitty"
       "helium-work"

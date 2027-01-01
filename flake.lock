@@ -821,11 +821,9 @@
         "helium": "helium",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
-        "luciole": "luciole",
         "ncro": "ncro",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_6",
-        "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "nvf": "nvf",
         "raiju-level": "raiju-level",
@@ -833,7 +831,8 @@
         "sops-nix": "sops-nix",
         "ucodenix": "ucodenix",
         "umbriel": "umbriel",
-        "wayland-pipewire-idle-inhibit": "wayland-pipewire-idle-inhibit"
+        "wayland-pipewire-idle-inhibit": "wayland-pipewire-idle-inhibit",
+        "pollen": "pollen"
       }
     },
     "rust-overlay": {
@@ -1028,6 +1027,26 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798832598,
+        "narHash": "sha256-JRiwvCT+bNZI+FJ16I5UznqpxXkoavrI5sauDBTTh2g=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "8c841cdb1f28384b2f5bb8dd9da8407dff768659",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
         "type": "github"
       }
     }

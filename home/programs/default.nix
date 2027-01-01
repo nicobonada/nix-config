@@ -8,7 +8,6 @@
     ./helium.nix
     ./cli.nix
     ./direnv.nix
-    ./noctalia.nix
     ./umbriel
     ./luciole.nix
     ./kitty.nix

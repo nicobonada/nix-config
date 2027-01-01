@@ -1,7 +1,7 @@
 # These apps register a tray icon once, at startup. They follow
-# graphical-session.target, which waits for noctalia.service.
-# Noctalia is Type=notify and claims org.kde.StatusNotifierWatcher
-# itself, so the bus name is owned before these apps start.
+# graphical-session.target, ordered after pollen-desktop.service,
+# which claims org.kde.StatusNotifierWatcher itself, so the bus
+# name is owned before these apps start.
 #
 # sd-switch starts any inactive unit wanted by an active target, so a home
 # switch relaunches an app whose main process has exited. Trilium did that
@@ -28,7 +28,7 @@ in
           Description = "1Password";
           After = [
             "graphical-session.target"
-            "noctalia.service"
+            "pollen-desktop.service"
           ];
           PartOf = [ "graphical-session.target" ];
         }
@@ -47,7 +47,7 @@ in
           Description = "Steam";
           After = [
             "graphical-session.target"
-            "noctalia.service"
+            "pollen-desktop.service"
           ];
           PartOf = [ "graphical-session.target" ];
         }

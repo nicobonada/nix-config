@@ -6,7 +6,7 @@
   ...
 }:
 let
-  umbriel = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  umbriel = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system}.umbriel;
   # Drop when upstream ships share/fish/vendor_completions.d/umbriel.fish:
   # the build-time check below then emits an empty sidecar.
   fishCompletions =

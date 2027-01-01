@@ -73,23 +73,19 @@ in
       repeat = false;
     };
 
-    # Bare Mod. Mod+D is unused.
-    "Mod" = "spawn noctalia msg panel-toggle launcher";
-    "Mod+N" = "spawn noctalia msg panel-toggle control-center";
-    # Notes has no scratchpad-only IPC. This toggles the panel; scratchpad is the pinned row.
-    "Mod+Grave" = {
-      action = "spawn noctalia msg panel-toggle noctalia/notes:panel";
-      repeat = false;
-    };
-    "Mod+Comma" = "spawn noctalia msg settings-toggle";
-    "Mod+X" = "spawn noctalia msg panel-toggle session";
-    "Mod+Semicolon" = "spawn noctalia msg panel-toggle launcher //";
+    # Bare Mod. Mod+D is unused. Mod+Grave (notes) and Mod+Tab
+    # (window-switcher) from the Noctalia days have no pollen-msg equivalent.
+    "Mod" = "spawn pollen-msg panel-toggle launcher";
+    "Mod+N" = "spawn pollen-msg panel-toggle control-center";
+    "Mod+Comma" = "spawn pollen-msg settings-toggle";
+    "Mod+X" = "spawn pollen-msg panel-toggle session";
+    "Mod+Semicolon" = "spawn pollen-msg panel-toggle launcher //";
 
-    "XF86AudioRaiseVolume" = locked "spawn noctalia msg volume-up";
-    "XF86AudioLowerVolume" = locked "spawn noctalia msg volume-down";
-    "XF86AudioMute" = locked "spawn noctalia msg volume-mute";
-    "XF86MonBrightnessUp" = locked "spawn noctalia msg brightness-up";
-    "XF86MonBrightnessDown" = locked "spawn noctalia msg brightness-down";
+    "XF86AudioRaiseVolume" = locked "spawn pollen-msg volume-up";
+    "XF86AudioLowerVolume" = locked "spawn pollen-msg volume-down";
+    "XF86AudioMute" = locked "spawn pollen-msg volume-mute-toggle";
+    "XF86MonBrightnessUp" = locked "spawn pollen-msg brightness-up";
+    "XF86MonBrightnessDown" = locked "spawn pollen-msg brightness-down";
 
     # Vertical strip: up is previous, down is next.
     "Mod+Page_Up" = "workspace-previous";
@@ -139,12 +135,6 @@ in
       action = "window-close";
       repeat = false;
     };
-    # Alt+Tab style overlay. Tab and Shift+Tab cycle while it is open.
-    "Mod+Tab" = {
-      action = "spawn noctalia msg window-switcher";
-      repeat = false;
-    };
-
     "Mod+Shift+Slash" = "cheatsheet-toggle";
     "Mod+Shift+P" = "dpms-off";
     # Mod+Escape stays the built-in quit.
@@ -158,10 +148,10 @@ in
     "Mod+Alt+B" = "spawn helium-scratch";
     "Mod+W" = "spawn kitten quick-access-terminal --instance-group vol wiremix";
 
-    # No focused-window capture yet (noctalia-dev/noctalia#3380).
-    "Mod+S" = "spawn noctalia msg screenshot-region";
-    "Mod+Ctrl+S" = "spawn noctalia msg screenshot-fullscreen";
-    "Print" = "spawn noctalia msg screenshot-region";
-    "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen";
+    # Pollen has no focused-window bind here; screenshot-all covers fullscreen.
+    "Mod+S" = "spawn pollen-msg screenshot-region";
+    "Mod+Ctrl+S" = "spawn pollen-msg screenshot-all";
+    "Print" = "spawn pollen-msg screenshot-region";
+    "Ctrl+Print" = "spawn pollen-msg screenshot-all";
   };
 }

@@ -36,10 +36,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Own nixpkgs pin so packages hit noctalia.cachix.org.
-    # The module defaults to pkgs.noctalia; we set package to this flake's
-    # output.
-    noctalia.url = "github:noctalia-dev/noctalia";
+    # Pollen desktop (umbriel + shell + luciole). Pre-release, no binary
+    # cache: builds locally on first switch. Follows nixpkgs per upstream
+    # install doc; compositor comes from nixpkgs' programs.umbriel module.
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
@@ -48,9 +51,6 @@
 
     # Own nixpkgs pin (wlroots 0.20 + nested xdg-desktop-portal-umbriel).
     umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
-
-    # Own nixpkgs pin (gdk-pixbuf 2.44.6 + glycin).
-    luciole.url = "github:noctalia-dev/luciole";
 
     # Own nixpkgs pin so the binary hits sonora.cachix.org (crane build
     # on a rust-overlay toolchain pinned by the sonora flake itself).

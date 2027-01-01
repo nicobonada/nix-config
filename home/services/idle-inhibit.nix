@@ -6,7 +6,8 @@
   # description, which the sink shares, so media_class keeps the
   # sink eligible. Descriptions live in home/services/pipewire.nix.
   #
-  # d-bus hits Noctalia's org.freedesktop.ScreenSaver. wayland
+  # d-bus hits the shell's org.freedesktop.ScreenSaver (Pollen desktop
+  # replaces Noctalia here; verify at smoke test). wayland
   # idle-inhibit is a 1x1 layer-shell surface; Umbriel only honors
   # that while the surface is visible, so lock/suspend still fired.
   #

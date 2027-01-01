@@ -7,15 +7,6 @@ let
   mainOutput = if host == "seyruun" then monitors.asus else monitors.lg;
 in
 {
-  # Keep notification toasts out of screenshots, recordings, and screen
-  # shares. They stay visible locally.
-  layer_rule = [
-    {
-      match.namespace = "^noctalia-notification$";
-      block_capture = true;
-    }
-  ];
-
   # No backdrop or xray key. Layer blur stays off.
   window_rule = [
     # Blur what is behind the window instead of a cached backdrop.
@@ -84,7 +75,7 @@ in
     }
 
     {
-      match.app_id = "^dev\\.noctalia\\.Noctalia\\.Settings$";
+      match.app_id = "^dev\\.noctalia\\.Pollen\\.Settings$";
       default_floating = true;
       default_floating_size_px = {
         width = 1080;
