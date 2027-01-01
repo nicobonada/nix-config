@@ -10,6 +10,7 @@
     ./direnv.nix
     ./umbriel
     ./luciole.nix
+    ./pollen.nix
     ./kitty.nix
     ./aven.nix
     ./opencode.nix
