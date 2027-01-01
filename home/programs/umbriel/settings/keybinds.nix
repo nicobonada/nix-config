@@ -73,8 +73,8 @@ in
       repeat = false;
     };
 
-    # Bare Mod. Mod+D is unused. Mod+Grave (notes) and Mod+Tab
-    # (window-switcher) from the Noctalia days have no pollen-msg equivalent.
+    # Bare Mod. Mod+D is unused. Mod+Grave (notes) from the Noctalia days
+    # has no Pollen equivalent; the switcher is an Umbriel action below.
     "Mod" = "spawn pollen-msg panel-toggle launcher";
     "Mod+N" = "spawn pollen-msg panel-toggle control-center";
     "Mod+Comma" = "spawn pollen-msg settings-toggle";
@@ -133,6 +133,15 @@ in
 
     "Mod+Q" = {
       action = "window-close";
+      repeat = false;
+    };
+    # Alt+Tab style switcher: steps while held, selects on Mod release.
+    "Mod+Tab" = {
+      action = "window-switcher-hold";
+      repeat = false;
+    };
+    "Mod+Shift+Tab" = {
+      action = "window-switcher-hold reverse";
       repeat = false;
     };
     "Mod+Shift+Slash" = "cheatsheet-toggle";
