@@ -31,6 +31,7 @@ in
     pollen.luciole
     pollen.pollen-calc
     pkgs.kitty # Terminal opened by Super + Return
+    pkgs.gpu-screen-recorder # Pollen Recorder tile backend (probed on PATH)
   ];
 
   services.displayManager.sessionPackages = [ pollenSession ];
