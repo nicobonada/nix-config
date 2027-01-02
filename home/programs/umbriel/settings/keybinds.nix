@@ -161,6 +161,11 @@ in
     "Mod+Alt+B" = "spawn helium-scratch";
     "Mod+W" = "spawn kitten quick-access-terminal --instance-group vol wiremix";
 
+    # Live annotation over running apps (replaces wayscriber).
+    "Mod+A" = {
+      action = "spawn pollen-msg annotate";
+      repeat = false;
+    };
     # Pollen has no focused-window bind here; screenshot-all covers fullscreen.
     "Mod+S" = "spawn pollen-msg screenshot-region";
     "Mod+Ctrl+S" = "spawn pollen-msg screenshot-all";

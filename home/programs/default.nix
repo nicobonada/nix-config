@@ -46,10 +46,7 @@
     # Wayland / session tooling
     qt6Packages.qt6ct
     app2unit
-    satty
     slurp
-    wayscriber
-    wl-screenrec
     wl-clipboard-rs # neovim clipboard (providers.wl-copy)
 
     # Desktop apps & themes
