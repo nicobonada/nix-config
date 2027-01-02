@@ -54,6 +54,11 @@ in
             public_key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
           }
           {
+            url = "https://noctalia.cachix.org";
+            priority = 20;
+            public_key = "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=";
+          }
+          {
             url = "https://sonora.cachix.org";
             priority = 20;
             public_key = "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=";

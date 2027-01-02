@@ -19,9 +19,10 @@
   security.pam.services.sshd.u2fAuth = false;
   security.pam.services.systemd-user.u2fAuth = false;
 
-  # noctalia-greeter refuses empty submit unless this is on; Enter-with-no-password
-  # is how FIDO reaches pam_u2f. Password login still works as usual.
-  services.displayManager.noctalia-greeter.settings.auth.allow_empty_password = true;
+  # FIDO reaches pam_u2f through the pollen-login PAM service (u2f is in
+  # the default stack); password login still works as usual. The old
+  # noctalia-greeter allow_empty_password setting has no pollen-login
+  # equivalent — empty submit is the greeter's own concern now.
 
   services = {
     udev.packages = [ pkgs.yubikey-personalization ];

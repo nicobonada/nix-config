@@ -8,9 +8,7 @@
     ./helium.nix
     ./cli.nix
     ./direnv.nix
-    ./umbriel
-    ./luciole.nix
-    ./pollen.nix
+    ./pollen
     ./kitty.nix
     ./aven.nix
     ./opencode.nix

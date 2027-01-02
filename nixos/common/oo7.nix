@@ -1,7 +1,6 @@
-# Secret Service (org.freedesktop.secrets) via oo7, with PAM unlock via
-# the login stack (the greetd service substacks login, so pam_oo7 runs at
-# noctalia-greeter sign-in; Pollen keeps that greeter for now — pollen-login
-# would need pam_oo7 policies of its own, pollen#17). Replaces the pass-backed
+# Secret Service (org.freedesktop.secrets) via oo7, with PAM unlock at
+# sign-in (pollen-login's keyring = "oo7" wires pam_oo7 into its PAM
+# service; see greeter.nix). Replaces the pass-backed
 # provider: pass-secret-service decoded secrets as UTF-8 text and
 # could not store binary ones (Noctalia's notification-history key);
 # oo7 stores bytes natively. Keyring password should match the

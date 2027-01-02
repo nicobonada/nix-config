@@ -1,11 +1,13 @@
-{ inputs, pkgs, ... }:
+{ inputs, ... }:
 {
   imports = [
-    inputs.noctalia-greeter.nixosModules.default
+    inputs.pollen.nixosModules.pollen-login
   ];
 
-  services.displayManager.noctalia-greeter = {
+  # Pollen Login replaces noctalia-greeter. oo7 keyring unlock at sign-in
+  # (oo7.nix enables the daemon; the module wires pam_oo7 into pollen-login).
+  services.displayManager.pollen-login = {
     enable = true;
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    keyring = "oo7";
   };
 }
